@@ -12,6 +12,12 @@ if not api_key:
 else:
     genai.configure(api_key=api_key)
 
+    models = genai.list_models()
+    
+    st.subheader("Available Gemini Models")
+    for m in models:
+        st.write(m.name)
+
 
 def get_schema(conn):
     """Return schema as dict: {table: [columns]}"""
